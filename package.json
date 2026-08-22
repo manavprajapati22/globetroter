@@ -1,0 +1,19 @@
+{
+  "name": "globetrotter",
+  "version": "1.0.0",
+  "description": "GlobeTrotter - Travel Planning Application",
+  "main": "run.js",
+  "scripts": {
+    "dev": "node run.js",
+    "start": "node run.js",
+    "test": "node run.js -m pytest",
+    "install:deps": "node run.js -m pip install -r requirements.txt"
+  },
+  "keywords": [
+    "travel",
+    "fastapi",
+    "itinerary"
+  ],
+  "author": "",
+  "license": "ISC"
+}

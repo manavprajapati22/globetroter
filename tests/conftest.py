@@ -29,8 +29,12 @@ def setup_test_db():
     sd.seed_database()
     yield
     Base.metadata.drop_all(bind=test_engine)
+    test_engine.dispose()
     if TEST_DB_PATH.exists():
-        TEST_DB_PATH.unlink()
+        try:
+            TEST_DB_PATH.unlink()
+        except PermissionError:
+            pass
 
 def override_get_db():
     db = TestingSessionLocal()
