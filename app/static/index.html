@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobeTrotter — Smart Multi-City Travel Planner</title>
+  
+  <!-- Modern Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Application CSS -->
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Top Navigation Bar -->
+    <header class="app-header" id="app-header">
+      <div class="header-left">
+        <a href="#/" class="brand-logo">
+          <div class="logo-icon">
+            <i class="fa-solid fa-earth-americas"></i>
+          </div>
+          <span class="brand-name">Globe<span class="brand-accent">Trotter</span></span>
+        </a>
+
+        <!-- Desktop Primary Nav Links -->
+        <nav class="desktop-nav" id="desktop-nav">
+          <a href="#/" class="nav-link" data-route="dashboard"><i class="fa-solid fa-compass"></i> Home</a>
+          <a href="#/trips" class="nav-link" data-route="trips"><i class="fa-solid fa-suitcase-rolling"></i> My Trips</a>
+          <a href="#/discovery" class="nav-link" data-route="discovery"><i class="fa-solid fa-map-location-dot"></i> Discover</a>
+          <a href="#/community" class="nav-link" data-route="community"><i class="fa-solid fa-users"></i> Community</a>
+          <a href="#/admin" class="nav-link admin-only-link" data-route="admin" style="display: none;"><i class="fa-solid fa-chart-line"></i> Admin</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <!-- Search bar trigger -->
+        <div class="header-search-btn" id="header-search-btn" title="Quick destination search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span class="search-placeholder">Search destinations, activities...</span>
+          <kbd class="shortcut-badge">⌘K</kbd>
+        </div>
+
+        <!-- Plan New Trip CTA -->
+        <a href="#/create-trip" class="btn btn-primary btn-sm plan-cta-btn">
+          <i class="fa-solid fa-plus"></i>
+          <span>Plan Trip</span>
+        </a>
+
+        <!-- Dark/Light Mode Switcher -->
+        <button class="icon-btn theme-toggle-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon dark-icon"></i>
+          <i class="fa-solid fa-sun light-icon"></i>
+        </button>
+
+        <!-- Demo Account Quick Switcher -->
+        <div class="demo-switcher-dropdown">
+          <button class="btn btn-subtle btn-sm demo-btn" id="demo-switcher-btn" title="Switch Demo Profile">
+            <i class="fa-solid fa-user-gear"></i>
+            <span class="demo-label">Demo Users</span>
+          </button>
+          <div class="dropdown-menu demo-dropdown-menu" id="demo-dropdown-menu">
+            <div class="dropdown-header">Fast Switch Account</div>
+            <button class="dropdown-item switch-demo-user" data-email="sarah@globetrotter.io" data-pass="traveler123">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" class="avatar-sm" alt="Sarah">
+              <div class="demo-user-info">
+                <span class="demo-name">Sarah Jenkins</span>
+                <span class="demo-role">Traveler (2 Trips)</span>
+              </div>
+            </button>
+            <button class="dropdown-item switch-demo-user" data-email="marcus@globetrotter.io" data-pass="traveler123">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" class="avatar-sm" alt="Marcus">
+              <div class="demo-user-info">
+                <span class="demo-name">Marcus Chen</span>
+                <span class="demo-role">Traveler (1 Trip)</span>
+              </div>
+            </button>
+            <button class="dropdown-item switch-demo-user" data-email="admin@globetrotter.io" data-pass="admin123">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" class="avatar-sm" alt="Alex">
+              <div class="demo-user-info">
+                <span class="demo-name">Alex Vance</span>
+                <span class="demo-role admin-tag">Admin Access</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- User Profile Dropdown -->
+        <div class="user-menu-container" id="user-menu-container">
+          <!-- Rendered dynamically by state.js -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Contextual Trip Sub-header (Shown when inside a trip workspace) -->
+    <div class="trip-context-bar" id="trip-context-bar" style="display: none;">
+      <div class="trip-context-content">
+        <div class="trip-context-left">
+          <a href="#/trips" class="back-link"><i class="fa-solid fa-arrow-left"></i> My Trips</a>
+          <span class="context-divider">/</span>
+          <h2 class="context-trip-title" id="context-trip-title">Loading Trip...</h2>
+          <span class="badge badge-planning" id="context-trip-status">Planning</span>
+        </div>
+        <div class="trip-context-nav">
+          <a href="#/trips/:id/builder" class="trip-tab" data-tab="builder"><i class="fa-solid fa-list-check"></i> Itinerary Builder</a>
+          <a href="#/trips/:id/itinerary" class="trip-tab" data-tab="itinerary"><i class="fa-solid fa-calendar-day"></i> Day View</a>
+          <a href="#/trips/:id/calendar" class="trip-tab" data-tab="calendar"><i class="fa-solid fa-timeline"></i> Timeline & Calendar</a>
+          <a href="#/trips/:id/budget" class="trip-tab" data-tab="budget"><i class="fa-solid fa-wallet"></i> Budget & Costs</a>
+        </div>
+        <div class="trip-context-right">
+          <span class="save-status-indicator" id="save-status-indicator"><i class="fa-solid fa-cloud-check"></i> All changes saved</span>
+          <button class="btn btn-outline btn-sm share-trip-btn" id="context-share-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main View Container -->
+    <main class="main-content" id="main-view">
+      <!-- Injected by client router -->
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+      <a href="#/" class="mobile-nav-item active" data-route="dashboard">
+        <i class="fa-solid fa-compass"></i>
+        <span>Home</span>
+      </a>
+      <a href="#/trips" class="mobile-nav-item" data-route="trips">
+        <i class="fa-solid fa-suitcase-rolling"></i>
+        <span>Trips</span>
+      </a>
+      <a href="#/create-trip" class="mobile-nav-item mobile-plan-fab" data-route="create-trip">
+        <div class="fab-circle">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+      </a>
+      <a href="#/discovery" class="mobile-nav-item" data-route="discovery">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>Discover</span>
+      </a>
+      <a href="#/profile" class="mobile-nav-item" data-route="profile">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-root"></div>
+
+  <!-- Global Drawer Container -->
+  <div id="drawer-root"></div>
+
+  <!-- Global Toast Notifications -->
+  <div id="toast-root" class="toast-container"></div>
+
+  <!-- Application Scripts (ES Modules) -->
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
