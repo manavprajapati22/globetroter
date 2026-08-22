@@ -17,8 +17,13 @@ class City(Base):
     name = Column(String(100), nullable=False, index=True)
     country = Column(String(100), nullable=False, index=True)
     region = Column(String(100), nullable=True, index=True)
-    cost_index = Column(String(10), default="$$")  # $, $$, $$$, $$$$
+    state = Column(String(100), nullable=True, index=True)
+    cost_index = Column(String(10), default="₹₹")  # ₹, ₹₹, ₹₹₹, ₹₹₹₹ or $, $$, $$$, $$$$
     popularity_score = Column(Integer, default=80)
+    rating = Column(Float, default=4.5)
+    best_time = Column(String(100), nullable=True)
+    average_budget = Column(String(100), nullable=True)
+    category = Column(String(100), nullable=True)
     image_url = Column(String(500), nullable=True)
     description = Column(Text, nullable=True)
     created_at = Column(DateTime, default=utc_now)

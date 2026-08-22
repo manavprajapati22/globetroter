@@ -62,7 +62,8 @@ function renderTripsGrid(trips) {
     <div class="grid-3">
       ${trips.map(trip => `
         <div class="trip-card" data-trip-id="${trip.id}" data-trip-status="${trip.status}">
-          <div class="trip-card-cover" style="background-image: url('${trip.cover_photo_url || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80'}')">
+          <div class="trip-card-cover" style="position: relative; overflow: hidden; background: #0f172a;">
+            <img src="${trip.cover_photo_url || '/static/images/banners/rajasthan.svg'}" alt="${trip.name}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.onerror=null; this.src='/static/images/banners/rajasthan.svg';">
             <div class="trip-card-cover-overlay"></div>
             <div class="trip-card-badges">
               <span class="badge badge-${trip.status}">${trip.status.toUpperCase()}</span>
@@ -80,7 +81,7 @@ function renderTripsGrid(trips) {
             <div class="trip-card-footer">
               <div class="trip-metric-item">
                 <i class="fa-solid fa-wallet"></i>
-                <span>$${(trip.total_estimated_cost || 0).toLocaleString()}</span>
+                <span>${trip.currency === 'INR' || !trip.currency ? '₹' : '$'}${(trip.total_estimated_cost || 0).toLocaleString()}</span>
               </div>
               <div class="trip-card-actions">
                 <a href="#/trips/${trip.id}/builder" class="btn btn-outline btn-sm" title="Edit Itinerary"><i class="fa-solid fa-pen-to-square"></i></a>

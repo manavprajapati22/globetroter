@@ -162,7 +162,7 @@ function renderStopCard(stop, index, totalStops, currency = 'USD') {
             </div>
 
             <div class="activity-item-right">
-              <span class="activity-item-cost">${act.estimated_cost > 0 ? `$${act.estimated_cost.toFixed(2)}` : 'Free'}</span>
+              <span class="activity-item-cost">${act.estimated_cost > 0 ? (currency === 'INR' ? '₹' : '$') + act.estimated_cost.toFixed(0) : 'Free'}</span>
               <button class="icon-btn btn-edit-act" data-id="${act.id}" title="Edit Activity"><i class="fa-solid fa-pen-to-square"></i></button>
               <button class="icon-btn btn-delete-act" data-id="${act.id}" title="Remove" style="color: var(--accent-rose);"><i class="fa-solid fa-trash-can"></i></button>
             </div>
@@ -612,10 +612,10 @@ async function loadSidebarDiscovery(container, tripId, refreshBuilder) {
       </div>
       ${activities.map(act => `
         <div class="card" style="padding: 12px; display: flex; gap: 12px; align-items: center;">
-          <img src="${act.image_url || 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=120&q=80'}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover;">
+          <img src="${act.image_url || '/static/images/activities/tea_plantation.svg'}" onerror="this.src='/static/images/activities/tea_plantation.svg'" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover;">
           <div style="flex: 1; min-width: 0;">
             <div style="font-weight: 600; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${act.name}</div>
-            <div style="font-size: 0.75rem; color: var(--text-muted);">${act.category} • $${act.estimated_cost}</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">${act.category} • ${trip.currency === 'INR' ? '₹' : '$'}${act.estimated_cost}</div>
           </div>
           <button class="btn btn-outline btn-sm quick-add-btn" data-act-id="${act.id}" data-title="${act.name}" data-cat="${act.category}" data-cost="${act.estimated_cost}" data-desc="${act.description}" title="Quick Add">
             <i class="fa-solid fa-plus"></i>

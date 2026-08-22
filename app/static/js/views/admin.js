@@ -65,7 +65,7 @@ export async function renderAdminView() {
               <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--bg-subtle); border-radius: var(--radius-md);">
                 <div style="display: flex; align-items: center; gap: 10px;">
                   <span style="font-weight: 800; font-size: 0.9rem; color: var(--text-muted); width: 20px;">#${idx + 1}</span>
-                  <img src="${city.image_url || 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=100&q=80'}" style="width: 36px; height: 36px; border-radius: var(--radius-sm); object-fit: cover;">
+                  <img src="${city.image_url || '/static/images/destinations/munnar.svg'}" onerror="this.src='/static/images/destinations/munnar.svg'" style="width: 36px; height: 36px; border-radius: var(--radius-sm); object-fit: cover;">
                   <div>
                     <div style="font-weight: 700; font-size: 0.9rem;">${city.name}, ${city.country}</div>
                   </div>
@@ -106,7 +106,7 @@ export async function renderAdminView() {
                 <tr>
                   <td>
                     <div style="display: flex; align-items: center; gap: 8px;">
-                      <img src="${u.profile_photo_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'}" class="avatar-sm" alt="Avatar">
+                      <img src="${u.profile_photo_url || '/static/images/avatars/default.svg'}" onerror="this.src='/static/images/avatars/default.svg'" class="avatar-sm" alt="Avatar">
                       <strong>${u.first_name} ${u.last_name}</strong>
                     </div>
                   </td>

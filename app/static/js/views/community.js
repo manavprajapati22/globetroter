@@ -47,7 +47,8 @@ function renderCommunityGrid(itineraries) {
     <div class="grid-3">
       ${itineraries.map(trip => `
         <div class="trip-card">
-          <div class="trip-card-cover" style="background-image: url('${trip.cover_photo_url || 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80'}')">
+          <div class="trip-card-cover" style="position: relative; overflow: hidden; background: #0f172a;">
+            <img src="${trip.cover_photo_url || '/static/images/banners/kerala.svg'}" alt="${trip.name}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.onerror=null; this.src='/static/images/banners/kerala.svg';">
             <div class="trip-card-cover-overlay"></div>
             <div class="trip-card-badges">
               <span class="badge" style="background: rgba(0,0,0,0.6); color: #fff;"><i class="fa-solid fa-user"></i> ${trip.owner_name}</span>
@@ -65,7 +66,7 @@ function renderCommunityGrid(itineraries) {
             <div class="trip-card-footer">
               <div class="trip-metric-item">
                 <i class="fa-solid fa-wallet"></i>
-                <span>$${(trip.total_estimated_cost || 0).toLocaleString()}</span>
+                <span>${trip.currency === 'INR' || !trip.currency ? '₹' : '$'}${(trip.total_estimated_cost || 0).toLocaleString()}</span>
               </div>
               <div class="trip-card-actions">
                 <a href="#/share/${trip.share_token}" class="btn btn-outline btn-sm">View Plan</a>

@@ -16,7 +16,7 @@ export async function renderPublicShareView(shareToken) {
     <div style="max-width: 1000px; margin: 20px auto;">
       <!-- Hero Cover & Read-Only Banner -->
       <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 24px;">
-        <div style="height: 260px; background-image: url('${trip.cover_photo_url || 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1200&q=80'}'); background-size: cover; background-position: center; position: relative;">
+        <div style="height: 260px; background-image: url('${trip.cover_photo_url || '/static/images/banners/rajasthan.svg'}'); background-size: cover; background-position: center; position: relative;">
           <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);"></div>
           <div style="position: absolute; bottom: 24px; left: 28px; right: 28px; color: #fff; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: gap: 16px;">
             <div>
@@ -50,8 +50,8 @@ export async function renderPublicShareView(shareToken) {
         </div>
         <div class="metric-card">
           <span class="metric-label">Estimated Budget</span>
-          <span class="metric-value">$${trip.budget_summary?.total_estimated_cost?.toLocaleString() || 0}</span>
-          <span class="metric-subtext">Avg $${trip.budget_summary?.average_per_day || 0} / day</span>
+          <span class="metric-value">${trip.currency === 'INR' ? '₹' : '$'}${trip.budget_summary?.total_estimated_cost?.toLocaleString() || 0}</span>
+          <span class="metric-subtext">Avg ${trip.currency === 'INR' ? '₹' : '$'}${trip.budget_summary?.average_per_day || 0} / day</span>
         </div>
         <div class="metric-card">
           <span class="metric-label">Shareable Link</span>

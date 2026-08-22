@@ -1,4 +1,5 @@
 from typing import Optional, List, Dict, Any
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 from app.models.city import City, SavedDestination
@@ -11,8 +12,12 @@ def get_cities(
     db: Session,
     q: Optional[str] = None,
     country: Optional[str] = None,
+    state: Optional[str] = None,
     region: Optional[str] = None,
     cost_index: Optional[str] = None,
+    category: Optional[str] = None,
+    min_rating: Optional[float] = None,
+    sort_by: Optional[str] = "popularity_desc",
     current_user_id: Optional[str] = None,
     limit: int = 50,
     offset: int = 0
@@ -20,16 +25,47 @@ def get_cities(
     query = db.query(City)
     
     if q:
-        search_fmt = f"%{q.lower()}%"
-        query = query.filter(City.name.ilike(search_fmt) | City.country.ilike(search_fmt) | City.region.ilike(search_fmt))
+        search_fmt = f"%{q.lower().strip()}%"
+        # Subquery for cities that have activities matching search keyword
+        matching_activity_city_ids = select(Activity.city_id).filter(
+            Activity.name.ilike(search_fmt) | Activity.description.ilike(search_fmt) | Activity.category.ilike(search_fmt)
+        )
+
+        query = query.filter(
+            City.name.ilike(search_fmt) |
+            City.country.ilike(search_fmt) |
+            City.region.ilike(search_fmt) |
+            (City.state.isnot(None) & City.state.ilike(search_fmt)) |
+            (City.description.isnot(None) & City.description.ilike(search_fmt)) |
+            (City.category.isnot(None) & City.category.ilike(search_fmt)) |
+            City.id.in_(matching_activity_city_ids)
+        )
     if country:
         query = query.filter(City.country.ilike(country))
-    if region:
+    if state and state.lower() != "all":
+        query = query.filter(City.state.ilike(state))
+    if region and region.lower() != "all":
         query = query.filter(City.region.ilike(region))
-    if cost_index:
+    if cost_index and cost_index.lower() != "all":
         query = query.filter(City.cost_index == cost_index)
+    if category and category.lower() != "all":
+        query = query.filter(City.category.ilike(f"%{category}%"))
+    if min_rating is not None and min_rating > 0:
+        query = query.filter(City.rating >= min_rating)
         
-    cities = query.order_by(City.popularity_score.desc(), City.name.asc()).offset(offset).limit(limit).all()
+    # Sorting
+    if sort_by == "rating_desc":
+        query = query.order_by(City.rating.desc(), City.popularity_score.desc())
+    elif sort_by == "name_asc":
+        query = query.order_by(City.name.asc())
+    elif sort_by == "budget_asc":
+        query = query.order_by(City.cost_index.asc(), City.popularity_score.desc())
+    elif sort_by == "budget_desc":
+        query = query.order_by(City.cost_index.desc(), City.popularity_score.desc())
+    else:  # popularity_desc or default
+        query = query.order_by(City.popularity_score.desc(), City.rating.desc(), City.name.asc())
+
+    cities = query.offset(offset).limit(limit).all()
     
     saved_ids = set()
     if current_user_id:
@@ -71,13 +107,19 @@ def get_activities(
     limit: int = 50,
     offset: int = 0
 ) -> List[ActivityResponse]:
-    query = db.query(Activity)
+    query = db.query(Activity).join(City, Activity.city_id == City.id)
     
     if city_id:
         query = query.filter(Activity.city_id == city_id)
     if q:
-        search_fmt = f"%{q.lower()}%"
-        query = query.filter(Activity.name.ilike(search_fmt) | Activity.description.ilike(search_fmt))
+        search_fmt = f"%{q.lower().strip()}%"
+        query = query.filter(
+            Activity.name.ilike(search_fmt) |
+            Activity.description.ilike(search_fmt) |
+            Activity.category.ilike(search_fmt) |
+            City.name.ilike(search_fmt) |
+            (City.state.isnot(None) & City.state.ilike(search_fmt))
+        )
     if category and category.lower() != "all":
         query = query.filter(Activity.category.ilike(category))
     if min_cost is not None:

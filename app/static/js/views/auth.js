@@ -14,19 +14,22 @@ export function renderLoginView() {
         </div>
 
         <!-- Demo Account Quick Login Buttons -->
-        <div style="background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-md); margin-bottom: 20px;">
+          <div style="background: var(--bg-subtle); padding: 12px; border-radius: var(--radius-md); margin-bottom: 20px;">
           <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">
             <i class="fa-solid fa-bolt"></i> One-Click Demo Login:
           </div>
-          <div style="display: flex; gap: 8px;">
-            <button class="btn btn-outline btn-sm demo-fast-login" data-email="sarah@globetrotter.io" data-pass="traveler123" style="flex: 1; font-size: 0.75rem;">
-              Sarah (User)
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+            <button class="btn btn-primary btn-sm demo-fast-login" data-email="priya@globetrotter.io" data-pass="traveler123" style="font-size: 0.75rem; padding: 6px 4px;">
+              Priya
             </button>
-            <button class="btn btn-outline btn-sm demo-fast-login" data-email="marcus@globetrotter.io" data-pass="traveler123" style="flex: 1; font-size: 0.75rem;">
-              Marcus (User)
+            <button class="btn btn-outline btn-sm demo-fast-login" data-email="sarah@globetrotter.io" data-pass="traveler123" style="font-size: 0.75rem; padding: 6px 4px;">
+              Sarah
             </button>
-            <button class="btn btn-outline btn-sm demo-fast-login" data-email="admin@globetrotter.io" data-pass="admin123" style="flex: 1; font-size: 0.75rem; border-color: var(--accent-rose);">
-              Alex (Admin)
+            <button class="btn btn-outline btn-sm demo-fast-login" data-email="marcus@globetrotter.io" data-pass="traveler123" style="font-size: 0.75rem; padding: 6px 4px;">
+              Marcus
+            </button>
+            <button class="btn btn-outline btn-sm demo-fast-login" data-email="admin@globetrotter.io" data-pass="admin123" style="font-size: 0.75rem; padding: 6px 4px; border-color: var(--accent-rose);">
+              Alex
             </button>
           </div>
         </div>
@@ -34,7 +37,7 @@ export function renderLoginView() {
         <form id="login-form">
           <div class="form-group">
             <label class="form-label" for="login-email">Email Address</label>
-            <input type="email" id="login-email" class="form-input" placeholder="you@example.com" required value="sarah@globetrotter.io">
+            <input type="email" id="login-email" class="form-input" placeholder="you@example.com" required value="priya@globetrotter.io">
           </div>
 
           <div class="form-group">
@@ -177,7 +180,7 @@ export function initRegisterEvents(container, router) {
         country: container.querySelector('#reg-country').value.trim() || null,
         password: container.querySelector('#reg-password').value,
         additional_information: container.querySelector('#reg-bio').value.trim() || null,
-        profile_photo_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+        profile_photo_url: "/static/images/avatars/default.svg"
       };
 
       const btn = container.querySelector('#reg-submit-btn');

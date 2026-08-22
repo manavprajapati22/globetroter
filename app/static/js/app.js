@@ -221,11 +221,12 @@ class Router {
     if (!container) return;
 
     if (State.user) {
+      const avatarSrc = State.user.profile_photo_url || '/static/images/avatars/default.svg';
       container.innerHTML = `
         <div style="position: relative;">
           <button class="user-profile-btn" id="user-avatar-btn">
-            <img src="${State.user.profile_photo_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'}" class="avatar-sm" alt="Avatar">
-            <span style="font-weight: 600; font-size: 0.85rem; max-width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${State.user.first_name}</span>
+            <img src="${avatarSrc}" onerror="this.src='/static/images/avatars/default.svg'" class="avatar-sm" alt="Avatar">
+            <span style="font-weight: 600; font-size: 0.85rem; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${State.user.first_name}</span>
             <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--text-muted);"></i>
           </button>
           <div class="dropdown-menu demo-dropdown-menu" id="user-avatar-menu" style="width: 200px;">

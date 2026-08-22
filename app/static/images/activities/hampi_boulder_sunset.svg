@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="act_bg_hampi_boulder_sunset" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#451a03" />
+      <stop offset="50%" stop-color="#9a3412" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <linearGradient id="act_overlay_hampi_boulder_sunset" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#000000" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.88" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="600" height="400" fill="url(#act_bg_hampi_boulder_sunset)" />
+  <circle cx="500" cy="100" r="45" fill="rgba(255,255,255,0.15)" />
+  <path d="M 0 250 Q 150 190 300 230 T 600 210 L 600 400 L 0 400 Z" fill="rgba(0,0,0,0.25)" />
+  <rect width="600" height="400" fill="url(#act_overlay_hampi_boulder_sunset)" />
+  
+  <g transform="translate(24, 24)">
+    <rect width="160" height="26" rx="13" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <text x="80" y="17" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Sightseeing - Rs 350</text>
+  </g>
+
+  <text x="24" y="325" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800">Matanga Hill Sunset Hike</text>
+  <text x="24" y="358" fill="rgba(255,255,255,0.9)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500">Hampi, Karnataka</text>
+</svg>

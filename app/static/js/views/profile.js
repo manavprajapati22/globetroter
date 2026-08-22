@@ -21,7 +21,7 @@ export async function renderProfileView() {
       <!-- Personal Info Card -->
       <div class="card" style="padding: 32px; margin-bottom: 28px;">
         <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 28px;">
-          <img src="${user.profile_photo_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'}" class="avatar-lg" alt="Profile">
+          <img src="${user.profile_photo_url || '/static/images/avatars/default.svg'}" onerror="this.src='/static/images/avatars/default.svg'" class="avatar-lg" alt="Profile">
           <div>
             <h2 style="font-size: 1.4rem; font-weight: 700;">${user.first_name} ${user.last_name}</h2>
             <div style="color: var(--text-muted); font-size: 0.85rem;">${user.email} • Role: <span class="dest-pill" style="text-transform: uppercase;">${user.role}</span></div>
@@ -78,7 +78,7 @@ export async function renderProfileView() {
           ` : savedDestinations.map(s => `
             <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--bg-subtle); border-radius: var(--radius-md);">
               <div style="display: flex; align-items: center; gap: 10px;">
-                <img src="${s.image_url || 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=100&q=80'}" style="width: 40px; height: 40px; border-radius: var(--radius-sm); object-fit: cover;">
+                <img src="${s.image_url || '/static/images/destinations/munnar.svg'}" onerror="this.src='/static/images/destinations/munnar.svg'" style="width: 40px; height: 40px; border-radius: var(--radius-sm); object-fit: cover;">
                 <div>
                   <div style="font-weight: 700; font-size: 0.9rem;">${s.city_name}</div>
                   <div style="font-size: 0.75rem; color: var(--text-muted);">${s.country}</div>

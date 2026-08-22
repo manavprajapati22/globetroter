@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg_barcelona" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#831843" />
+      <stop offset="50%" stop-color="#9d174d" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+    <linearGradient id="overlay_barcelona" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.1" />
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.88" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="500" fill="url(#bg_barcelona)" />
+
+  <!-- Landmark / Nature Scene Graphics -->
+  
+        <circle cx="680" cy="120" r="55" fill="#fed7aa" opacity="0.8" />
+        <path d="M 0 320 Q 200 240 400 300 T 800 260 L 800 500 L 0 500 Z" fill="rgba(0,0,0,0.3)" />
+        <path d="M 0 380 Q 250 310 500 360 T 800 330 L 800 500 L 0 500 Z" fill="rgba(0,0,0,0.4)" />
+        
+
+  <!-- Dark readable overlay gradient -->
+  <rect width="800" height="500" fill="url(#overlay_barcelona)" />
+
+  <!-- Badge and Label -->
+  <g transform="translate(36, 36)">
+    <rect width="130" height="28" rx="14" fill="rgba(0,0,0,0.4)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <text x="65" y="18" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">DISCOVER INDIA</text>
+  </g>
+
+  <text x="36" y="415" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="900" letter-spacing="-1">Barcelona</text>
+  <text x="36" y="452" fill="rgba(255,255,255,0.9)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="500">Gaudi Architecture &amp; Mediterranean Coast</text>
+</svg>

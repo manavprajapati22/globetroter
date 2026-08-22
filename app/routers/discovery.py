@@ -14,13 +14,28 @@ router = APIRouter(tags=["Discovery"])
 def list_cities(
     q: Optional[str] = Query(None),
     country: Optional[str] = Query(None),
+    state: Optional[str] = Query(None),
     region: Optional[str] = Query(None),
     cost_index: Optional[str] = Query(None),
+    category: Optional[str] = Query(None),
+    min_rating: Optional[float] = Query(None),
+    sort_by: Optional[str] = Query("popularity_desc"),
     user: Optional[User] = Depends(get_current_user_optional),
     db: Session = Depends(get_db)
 ):
     user_id = user.id if user else None
-    return get_cities(db, q=q, country=country, region=region, cost_index=cost_index, current_user_id=user_id)
+    return get_cities(
+        db,
+        q=q,
+        country=country,
+        state=state,
+        region=region,
+        cost_index=cost_index,
+        category=category,
+        min_rating=min_rating,
+        sort_by=sort_by,
+        current_user_id=user_id
+    )
 
 @router.get("/api/cities/{city_id}", response_model=CityResponse)
 def get_city(

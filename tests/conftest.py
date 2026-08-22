@@ -70,3 +70,10 @@ def auth_headers_marcus(client):
     assert resp.status_code == 200
     token = resp.json()["access_token"]
     return {"Authorization": f"Bearer {token}"}
+
+@pytest.fixture
+def auth_headers_priya(client):
+    resp = client.post("/api/auth/login", json={"email": "priya@globetrotter.io", "password": "traveler123"})
+    assert resp.status_code == 200
+    token = resp.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}

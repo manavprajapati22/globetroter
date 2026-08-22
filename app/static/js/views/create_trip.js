@@ -4,26 +4,26 @@ import { showToast } from '../components/toast.js';
 
 export function renderCreateTripView() {
   const defaultCovers = [
-    { name: "Tokyo Skyline", url: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80" },
-    { name: "Paris Eiffel", url: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" },
-    { name: "Rome Colosseum", url: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80" },
-    { name: "Bali Paradise", url: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" },
-    { name: "Banff Glacial", url: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=800&q=80" },
+    { name: "Kerala Backwaters", url: "/static/images/banners/kerala.svg" },
+    { name: "Royal Rajasthan", url: "/static/images/banners/rajasthan.svg" },
+    { name: "Majestic Himalayas", url: "/static/images/banners/himalayas.svg" },
+    { name: "Iconic Taj Mahal", url: "/static/images/banners/taj_mahal.svg" },
+    { name: "Vibrant Goa", url: "/static/images/banners/goa.svg" },
   ];
 
   return `
     <div style="max-width: 700px; margin: 20px auto;">
       <div style="margin-bottom: 24px;">
         <a href="#/trips" class="back-link" style="margin-bottom: 8px;"><i class="fa-solid fa-arrow-left"></i> Back to Trips</a>
-        <h1 style="font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em;">Plan a New Trip</h1>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Define the dates and high-level details for your upcoming itinerary</p>
+        <h1 style="font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em;">Plan a New Indian Trip</h1>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Define the travel dates, route, and budget targets for your upcoming journey</p>
       </div>
 
       <div class="card" style="padding: 32px;">
         <form id="create-trip-form">
           <div class="form-group">
             <label class="form-label" for="trip-name">Trip Title *</label>
-            <input type="text" id="trip-name" class="form-input" placeholder="e.g. Grand Autumn Tour of Japan" required>
+            <input type="text" id="trip-name" class="form-input" placeholder="e.g. Kerala Explorer or Royal Rajasthan Heritage" required>
           </div>
 
           <div class="form-grid-2">
@@ -39,24 +39,22 @@ export function renderCreateTripView() {
 
           <div class="form-group">
             <label class="form-label" for="trip-desc">Trip Description / Overview</label>
-            <textarea id="trip-desc" class="form-textarea" placeholder="Describe the purpose, highlights, or group notes for this journey..."></textarea>
+            <textarea id="trip-desc" class="form-textarea" placeholder="Describe the purpose, highlights, friends traveling, or route notes..."></textarea>
           </div>
 
           <div class="form-grid-2">
             <div class="form-group">
               <label class="form-label" for="trip-currency">Currency</label>
               <select id="trip-currency" class="form-select">
+                <option value="INR" selected>INR (₹ Indian Rupee)</option>
                 <option value="USD">USD ($)</option>
                 <option value="EUR">EUR (€)</option>
                 <option value="GBP">GBP (£)</option>
-                <option value="JPY">JPY (¥)</option>
-                <option value="AUD">AUD ($)</option>
-                <option value="CAD">CAD ($)</option>
               </select>
             </div>
             <div class="form-group">
               <label class="form-label" for="trip-budget-threshold">Total Budget Limit (Optional)</label>
-              <input type="number" id="trip-budget-threshold" class="form-input" placeholder="e.g. 3000" min="0" step="50">
+              <input type="number" id="trip-budget-threshold" class="form-input" placeholder="e.g. 25000" min="0" step="500">
             </div>
           </div>
 
